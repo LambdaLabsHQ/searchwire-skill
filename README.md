@@ -2,12 +2,12 @@
 
 Gives a coding agent (Claude Code, Codex, Cursor and others) real SEO and App Store numbers instead of guesses:
 
-- **Keyword search volume**, ad price per click and competition, for up to 1,000 keywords in one call
+- **Keyword search volume**, ad price per click and competition, for up to 1,000 keywords in one call ([Keyword volume & SERP API](https://searchwire.dev/keyword-volume-api))
 - **Google results** for a keyword: who ranks, with URL and title
-- **App Store and Google Play**: the keywords an app ranks for with their search volume and its rank, who ranks for a keyword, and an app's competitors
-- **Name checks**: whether a product name is free as a domain, on GitHub and on npm
+- **App Store and Google Play**: the keywords an app ranks for with their search volume and its rank, who ranks for a keyword, and an app's competitors ([ASO keyword research](https://searchwire.dev/aso-keyword-research))
+- **Free domain & name checks**: live IANA RDAP/WHOIS lookups for up to 50 domains ([RDAP lookup tool](https://searchwire.dev/rdap-lookup)) and product-name checks across domains, GitHub and npm ([Name checker](https://searchwire.dev/name-checker))
 
-It is one `SKILL.md` that teaches the agent to call the [Searchwire](https://searchwire.dev) HTTP API. There is nothing to run and no MCP server.
+Use it either as a single `SKILL.md` for the [Searchwire](https://searchwire.dev) HTTP API ([Claude Code SEO skill guide](https://searchwire.dev/seo-agent)) or through the hosted Streamable HTTP [SEO MCP server](https://searchwire.dev/seo-mcp).
 
 ## Install
 
@@ -17,7 +17,15 @@ With the [skills CLI](https://skills.sh):
 npx skills add LambdaLabsHQ/searchwire-skill
 ```
 
-Or by hand, for Claude Code:
+Or connect the hosted MCP server directly (no local runtime required):
+
+```
+claude mcp add --transport http searchwire https://searchwire.dev/mcp
+# Codex CLI:
+codex mcp add searchwire --url https://searchwire.dev/mcp --bearer-token-env-var SEARCHWIRE_KEY
+```
+
+Or install `SKILL.md` by hand, for Claude Code:
 
 ```
 mkdir -p .claude/skills/searchwire
